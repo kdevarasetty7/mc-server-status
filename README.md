@@ -146,6 +146,7 @@ index.html ──► web.py ┘            └─► RCON "tps" (dashboard/API o
 ├── cli.py             # command-line entry point
 ├── web.py             # Flask server and API
 ├── index.html         # dashboard
+├── test_app.py        # tests
 └── requirements.txt
 ```
 
@@ -158,6 +159,14 @@ index.html ──► web.py ┘            └─► RCON "tps" (dashboard/API o
 | No player names | The server may hide them or share only some |
 | `ModuleNotFoundError` | Activate the virtual environment and reinstall requirements |
 | Port 5000 in use | Change `port=5000` in `web.py` |
+
+## 🧪 Tests
+
+```bash
+python -m unittest
+```
+
+The dashboard and API reuse each result for 10 seconds.
 
 ## 🗺️ Roadmap
 - [ ] Player count history graph
