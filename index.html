@@ -34,7 +34,7 @@ async function refresh() {
       info.append(dt, dd);
     }
   } catch {
-    state.textContent = "Dashboard can’t reach the API";
+    state.textContent = "Can’t reach the API. Run python web.py and open http://127.0.0.1:5000";
     info.replaceChildren();
   }
 }
