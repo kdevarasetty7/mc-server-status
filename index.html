@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server status</title>
+<style>
+  :root { color-scheme: light dark }
+  body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem }
+  dt { opacity: .6; margin-top: 1rem }
+  dd { margin: 0; font-size: 1.4rem; white-space: pre-wrap }
+</style>
+<h1 id="state">Checking…</h1>
+<dl id="info"></dl>
+<script>
+async function refresh() {
+  const state = document.getElementById("state");
+  const info = document.getElementById("info");
+  try {
+    const s = await (await fetch("/api/status")).json();
+    state.textContent = s.online ? "🟢 Online" : "🔴 Offline";
+    info.replaceChildren();
+    if (!s.online) return;
+    const rows = {
+      MOTD: s.motd,
+      Players: `${s.players}/${s.max_players}`,
+      "Online now": s.names.join(", ") || "Not shared",
+      TPS: s.tps ?? "Unavailable",
+      Version: s.version,
+      Ping: `${s.ping_ms} ms`
+    };
+    for (const [label, value] of Object.entries(rows)) {
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      info.append(dt, dd);
+    }
+  } catch {
+    state.textContent = "Dashboard can’t reach the API";
+    info.replaceChildren();
+  }
+}
+refresh();
+setInterval(refresh, 15000);
+</script>
