@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⛏️ Minecraft Server Status Tool
+# ⛏️ Minecraft Server Status Tool, made by linga676767 - kdevarasetty7
 
 **Check any Java Edition server from your terminal, your code or your browser.**
 
